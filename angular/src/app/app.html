@@ -1,0 +1,22 @@
+<main class="shell">
+  <header class="header">
+    <div>
+      <h1><a routerLink="/">Timelimit</a></h1>
+      <p>Document Retrieval RAG System</p>
+    </div>
+
+    <nav class="nav">
+      @if (isAuthenticated()) {
+        <span class="user-label">{{ user()?.fullName || user()?.userName }}</span>
+        <button type="button" class="nav-btn" (click)="logout()">Logout</button>
+      } @else {
+        <a routerLink="/auth/login">Sign In</a>
+        <a routerLink="/auth/register" class="nav-primary">Register</a>
+      }
+    </nav>
+  </header>
+
+  <section class="content">
+    <router-outlet />
+  </section>
+</main>

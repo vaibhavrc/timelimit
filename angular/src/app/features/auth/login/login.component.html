@@ -1,0 +1,56 @@
+<div class="auth-card">
+  <h2>Sign In</h2>
+  <p class="subtitle">Access your Timelimit RAG workspace</p>
+
+  @if (errorMessage()) {
+    <div class="alert alert-error" role="alert">{{ errorMessage() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label for="userNameOrEmail">Username or Email</label>
+      <input
+        id="userNameOrEmail"
+        type="text"
+        formControlName="userNameOrEmail"
+        autocomplete="username"
+        placeholder="Enter username or email"
+      />
+      @if (form.controls.userNameOrEmail.touched && form.controls.userNameOrEmail.invalid) {
+        <span class="error">Username or email is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="password-wrap">
+        <input
+          id="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password"
+          placeholder="Enter password"
+        />
+        <button type="button" class="toggle-btn" (click)="togglePassword()">
+          {{ showPassword() ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <span class="error">Password is required.</span>
+      }
+    </div>
+
+    <label class="checkbox-field">
+      <input type="checkbox" formControlName="rememberMe" />
+      <span>Remember me for 30 days</span>
+    </label>
+
+    <button type="submit" class="btn-primary" [disabled]="isLoading()">
+      {{ isLoading() ? 'Signing in...' : 'Sign In' }}
+    </button>
+  </form>
+
+  <p class="switch-link">
+    Don't have an account? <a routerLink="/auth/register">Create one</a>
+  </p>
+</div>

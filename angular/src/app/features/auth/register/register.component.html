@@ -1,0 +1,112 @@
+<div class="auth-card">
+  <h2>Create Account</h2>
+  <p class="subtitle">Register to start using Timelimit RAG</p>
+
+  @if (errorMessage()) {
+    <div class="alert alert-error" role="alert">{{ errorMessage() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label for="userName">Username</label>
+      <input
+        id="userName"
+        type="text"
+        formControlName="userName"
+        autocomplete="username"
+        placeholder="At least 8 non-space characters"
+      />
+      @if (form.controls.userName.touched && form.controls.userName.errors) {
+        @if (form.controls.userName.errors['required']) {
+          <span class="error">Username is required.</span>
+        } @else if (form.controls.userName.errors['usernameWhitespace']) {
+          <span class="error">Username cannot contain whitespace.</span>
+        } @else if (form.controls.userName.errors['usernameMinLength']) {
+          <span class="error">Username must be at least 8 characters.</span>
+        } @else if (form.controls.userName.errors['usernameMaxLength']) {
+          <span class="error">Username must not exceed 50 characters.</span>
+        }
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+      />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <span class="error">Please enter a valid email address.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="fullName">Full Name</label>
+      <input
+        id="fullName"
+        type="text"
+        formControlName="fullName"
+        autocomplete="name"
+        placeholder="Your full name"
+      />
+      @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+        <span class="error">Full name is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="password-wrap">
+        <input
+          id="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="new-password"
+          placeholder="8-16 chars, e.g. Abcdef1@"
+        />
+        <button type="button" class="toggle-btn" (click)="togglePassword()">
+          {{ showPassword() ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+
+      <ul class="rules-list">
+        <li [class.met]="passwordRules().length">8–16 characters</li>
+        <li [class.met]="passwordRules().uppercase">At least 1 uppercase letter (A–Z)</li>
+        <li [class.met]="passwordRules().lowercase">At least 1 lowercase letter (a–z)</li>
+        <li [class.met]="passwordRules().digit">At least 1 number (0–9)</li>
+        <li [class.met]="passwordRules().requiredSymbol">At least 1 symbol from &#64;, -, .</li>
+        <li [class.met]="passwordRules().onlyAllowedChars">Only letters, numbers, and &#64;, -, . allowed</li>
+      </ul>
+    </div>
+
+    <div class="field">
+      <label for="confirmPassword">Confirm Password</label>
+      <input
+        id="confirmPassword"
+        [type]="showPassword() ? 'text' : 'password'"
+        formControlName="confirmPassword"
+        autocomplete="new-password"
+        placeholder="Re-enter password"
+      />
+      @if (form.controls.confirmPassword.touched && form.errors?.['passwordMismatch']) {
+        <span class="error">Passwords do not match.</span>
+      }
+    </div>
+
+    <label class="checkbox-field">
+      <input type="checkbox" formControlName="rememberMe" />
+      <span>Keep me signed in for 30 days</span>
+    </label>
+
+    <button type="submit" class="btn-primary" [disabled]="isLoading()">
+      {{ isLoading() ? 'Creating account...' : 'Create Account' }}
+    </button>
+  </form>
+
+  <p class="switch-link">
+    Already have an account? <a routerLink="/auth/login">Sign in</a>
+  </p>
+</div>
